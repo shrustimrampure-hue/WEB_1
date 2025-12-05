@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Team Portfolio</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* General */
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e0eafc, #cfdef3);
+    color:#333;
+    scroll-behavior: smooth;
+}
+header {
+    background: #003366;
+    color:white;
+    padding: 20px;
+    text-align:center;
+    position: sticky;
+    top:0;
+    z-index:100;
+}
+nav a {
+    margin:0 15px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+nav a:hover {color:#ffcc00;}
+
+/* Sections */
+section { display:none; padding:60px 20px; }
+.active-section { display:block; }
+
+/* Home Page */
+.hero {
+    text-align:center;
+    padding:80px 20px;
+}
+.hero h1 {font-size:3em; margin-bottom:15px; color:#003366; text-shadow:1px 1px 5px rgba(0,0,0,0.3);}
+.hero p {font-size:1.3em; margin-bottom:40px; color:#0055aa;}
+
+.team-container {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.team-member {
+    width:220px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 20px;
+    text-align:center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+.team-member img {
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:3px solid #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+.team-member h3 {margin:10px 0 5px;}
+.team-member span {display:block; color:#fff; font-weight:bold; font-size:1.1em;}
+
+/* Button */
+.hero button {
+    padding:15px 35px;
+    font-size:1em;
+    background: linear-gradient(135deg,#ffcc00,#ff9900);
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.hero button:hover { background: linear-gradient(135deg,#ff9900,#ffcc00); }
+
+/* Resume & Bio-Data Section */
+.box {
+    background: rgba(255,255,255,0.9);
+    padding: 50px 30px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* Member card */
+.member-card {
+    background: rgba(255,255,255,0.2);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:30px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(8px);
+}
+.member-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+.member-header {
+    background: linear-gradient(135deg,#003366,#0055aa);
+    color:#fff;
+    padding:20px;
+    text-align:center;
+    font-size:1.3em;
+    font-weight:bold;
+    border-radius: 15px 15px 0 0;
+    margin-bottom:15px;
+}
+
+/* Upload section */
+.upload-section {
+    margin-top:25px;
+}
+.upload-section label {
+    font-weight:bold;
+    display:block;
+    margin-bottom:10px;
+    color:#003366;
+    font-size:1.1em;
+}
+input[type="file"] {
+    display:block;
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:2px dashed #ccc;
+    cursor:pointer;
+    text-align:center;
+    font-size:1em;
+    transition:0.3s;
+    background:#f0f4f8;
+}
+input[type="file"]:hover {
+    border-color:#0055aa;
+    background:#e6f2ff;
+}
+
+/* PDF List */
+.pdf-list {margin-top:15px;}
+.pdf-list a {
+    display:flex;
+    align-items:center;
+    padding:12px 15px;
+    border-radius:12px;
+    margin-bottom:10px;
+    font-weight:500;
+    color:#fff;
+    text-decoration:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.pdf-list a:hover { transform: scale(1.03); box-shadow:0 8px 20px rgba(0,0,0,0.25);}
+.resumePdf {background: linear-gradient(120deg,#4facfe,#00f2fe);}
+.biodataPdf {background: linear-gradient(120deg,#f7971e,#ffd200);}
+.pdf-list a i { margin-right:10px; font-size:1.2em; animation:pulse 2s infinite; }
+@keyframes pulse {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.2);}
+    100% { transform: scale(1);}
+}
+
+/* PDF preview */
+.pdf-preview {
+    margin-top:10px;
+    width:100%;
+    height:250px;
+    border-radius:12px;
+    border:1px solid #ccc;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .team-container { flex-direction: column; align-items:center; }
+    .member-card { width:100%; }
+    .pdf-preview { height:200px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Our Team Portfolio</h1>
+<nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('uploads')">Resume & Bio-Data</a>
+</nav>
+</header>
+
+<section id="home" class="active-section">
+<div class="hero">
+<h1>Meet Our Team</h1>
+<p>Our dedicated team members</p>
+<div class="team-container">
+    <div class="team-member">
+        <img src="images/shr.jpg" alt="Member 1">
+        <h3>Member 1</h3>
+        <span>Shrusti M</span>
+    </div>
+    <div class="team-member">
+        <img src="images/ashi.jpg" alt="Member 2">
+        <h3>Member 2</h3>
+        <span>Syed Ashika N</span>
+    </div>
+    <div class="team-member">
+        <img src="images/rakshi.jpg" alt="Member 3">
+        <h3>Member 3</h3>
+        <span>Rakshitha B</span>
+    </div>
+    <div class="team-member">
+        <img src="images/pre.jpg" alt="Member 4">
+        <h3>Member 4</h3>
+        <span>Preethi R</span>
+    </div>
+</div>
+<button onclick="showSection('uploads')">Upload Resumes & Bio-Data</button>
+</div>
+</section>
+
+<section id="uploads">
+<div class="box">
+<h2 style="text-align:center; margin-bottom:40px;">Upload Resumes & Bio-Data</h2>
+<div id="membersUpload"></div>
+</div>
+</section>
+
+<script>
+function showSection(sectionID){
+    $("section").removeClass("active-section");
+    $("#" + sectionID).addClass("active-section");
+    $("html,body").animate({scrollTop:0},"slow");
+}
+
+$(document).ready(function(){
+    const members = [
+        {name:"Shrusti M"}, 
+        {name:"Syed Ashika N"}, 
+        {name:"Rakshitha B"}, 
+        {name:"Preethi R"}
+    ];
+
+    members.forEach((member,index)=>{
+        let html = `
+        <div class="member-card">
+            <div class="member-header">${member.name}</div>
+            <div class="upload-section">
+                <label>Upload Resume(s)</label>
+                <input type="file" class="resumeUpload" data-member="${index}" accept="application/pdf" multiple>
+                <div class="pdf-list" id="resumeList${index}"></div>
+            </div>
+            <div class="upload-section">
+                <label>Upload Bio-Data(s)</label>
+                <input type="file" class="biodataUpload" data-member="${index}" accept="application/pdf" multiple>
+                <div class="pdf-list" id="biodataList${index}"></div>
+            </div>
+        </div>`;
+        $("#membersUpload").append(html);
+    });
+
+    $(".resumeUpload").on("change",function(){
+        let idx = $(this).data("member");
+        let container = $("#resumeList"+idx);
+        container.empty();
+        for(let file of this.files){
+            let url = URL.createObjectURL(file);
+            container.append(`
+            <a class="resumePdf" href="${url}" target="_blank"><i class="fas fa-file-pdf"></i> ${file.name}</a>
+            <embed class="pdf-preview" src="${url}" type="application/pdf">
+            `);
+        }
+    });
+
+    $(".biodataUpload").on("change",function(){
+        let idx = $(this).data("member");
+        let container = $("#biodataList"+idx);
+        container.empty();
+        for(let file of this.files){
+            let url = URL.createObjectURL(file);
+            container.append(`
+            <a class="biodataPdf" href="${url}" target="_blank"><i class="fas fa-file-alt"></i> ${file.name}</a>
+            <embed class="pdf-preview" src="${url}" type="application/pdf">
+            `);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
